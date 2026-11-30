@@ -22,11 +22,11 @@ const ARITHMETIC_SET_1 = [
 ];
 
 const BASE_CHAMPIONS = [
-  { name: "Moumita Chatterjee", completed: 10, score: 42, accuracy: 91 },
-  { name: "Subhajit Mondal", completed: 8, score: 35, accuracy: 86 },
-  { name: "Riya Ghosh", completed: 7, score: 29, accuracy: 84 },
-  { name: "Tanusree Roy", completed: 5, score: 21, accuracy: 80 },
-  { name: "Arindam Biswas", completed: 4, score: 16, accuracy: 76 }
+  { name: "Moumita Chatterjee", userId: "moumita99", completed: 10, score: 42, accuracy: 91 },
+  { name: "Subhajit Mondal", userId: "subhajit_wb", completed: 8, score: 35, accuracy: 86 },
+  { name: "Riya Ghosh", userId: "riya_icds", completed: 7, score: 29, accuracy: 84 },
+  { name: "Tanusree Roy", userId: "tanu_roy", completed: 5, score: 21, accuracy: 80 },
+  { name: "Arindam Biswas", userId: "arindam_gp", completed: 4, score: 16, accuracy: 76 }
 ];
 
 function wbLoadUsers() {
@@ -55,9 +55,13 @@ document.addEventListener("DOMContentLoaded", () => {
     mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
   }
   const user = wbGetCurrentUser();
-  const authLink = document.getElementById("headerAuthLink");
-  if (user && authLink) {
-    authLink.textContent = user.name.split(" ")[0] + " (Progress)";
-    authLink.className = "px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 hover:bg-orange-100 text-xs sm:text-sm font-bold transition";
+  const loginLink = document.getElementById("headerLoginLink");
+  const signupLink = document.getElementById("headerSignupLink");
+  const dashLink = document.getElementById("headerDashLink");
+  if (user && dashLink) {
+    if (loginLink) loginLink.classList.add("hidden");
+    if (signupLink) signupLink.classList.add("hidden");
+    dashLink.classList.remove("hidden");
+    dashLink.textContent = "@" + (user.userId || user.name.split(" ")[0]);
   }
 });

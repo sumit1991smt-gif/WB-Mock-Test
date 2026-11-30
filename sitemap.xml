@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wbmocktest.in/index.html</loc><priority>1.0</priority></url>
-  <url><loc>https://wbmocktest.in/icds-worker-exams.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/icds-helper-exams.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/gram-panchayat.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/wb-icds-arithmetic-sets.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/negative-marking-calculator.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/weekly-champion.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/login.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/about.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/privacy-policy.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/terms.html</loc><priority>0.8</priority></url>
-  <url><loc>https://wbmocktest.in/disclaimer.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/</loc><priority>1.0</priority></url>
+  <url><loc>https://wbmocktest.online/icds-worker-exams.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/icds-helper-exams.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/gram-panchayat.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/wb-icds-arithmetic-sets.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/negative-marking-calculator.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/weekly-champion.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/login.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/signup.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/dashboard.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/about.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/privacy-policy.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/terms.html</loc><priority>0.8</priority></url>
+  <url><loc>https://wbmocktest.online/disclaimer.html</loc><priority>0.8</priority></url>
 </urlset>
