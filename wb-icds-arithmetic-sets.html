@@ -6,18 +6,21 @@
   <title>WB ICDS Arithmetic Mock Test Sets (Set 1 to Set 20) — WB Mock Test</title>
   <meta name="description" content="Attempt WB ICDS Arithmetic Set 1 with 20 verified PYQ questions, timer, attended counter, and detailed Bengali solutions." />
   <meta name="keywords" content="WB ICDS Worker and Helper Mock Test in Bengali, Anganwadi Helper Practice Set in Bengali PDF, ICDS Nutrition and Public Health MCQ in Bengali, WB ICDS Supervisor Main Exam Question Paper PDF, WB ICDS Arithmetic and Reasoning Mock Test, ICDS Anganwadi Recruitment Mock Test 2026, North 24 Parganas ICDS Worker Mock Test, Murshidabad Anganwadi Helper Exam Practice Set, Hooghly ICDS Recruitment Mock Test in Bengali, South 24 Parganas ICDS Practice Set Free, WB Gram Panchayat Mock Test 2026" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <meta property="og:title" content="WB ICDS Arithmetic Mock Test Sets (Set 1 to Set 20) — WB Mock Test" />
   <meta property="og:description" content="Attempt WB ICDS Arithmetic Set 1 with 20 verified PYQ questions, timer, attended counter, and detailed Bengali solutions." />
-  <meta property="og:image" content="assets/logo.jpg" />
+  <meta property="og:image" content="assets/logo.png" />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
+    "@type": "Organization",
     "name": "WB Mock Test",
     "url": "https://wbmocktest.in/wb-icds-arithmetic-sets.html",
-    "logo": "https://wbmocktest.in/assets/logo.jpg"
+    "logo": "assets/logo.png"
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -32,7 +35,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-orange-100 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
+        <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
         <div>
           <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition">WB Mock Test</span>
           <span class="block text-[11px] font-medium text-slate-500 -mt-0.5">ICDS &amp; Gram Panchayat Prep</span>
@@ -56,6 +59,7 @@
       <a href="negative-marking-calculator.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Negative Marking Calculator</a>
       <a href="weekly-champion.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Weekly Champion</a>
       <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">About Us</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-orange-700 hover:bg-orange-50">Login / Sign Up</a>
     </div>
   </header>
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -136,7 +140,19 @@
         const res = document.getElementById("mpResults");
         res.classList.remove("hidden");
         const score = ARITHMETIC_SET_1.filter((q, i) => ans[i] === q.ans).length;
-        res.innerHTML = `<div class="bg-white rounded-2xl border border-orange-100 p-6"><h3 class="text-2xl font-extrabold">Score: ${score} / 20</h3></div>` +
+        const user = wbGetCurrentUser();
+        let saveNote = 'Login to save your score to Weekly Champion.';
+        if (user) {
+          const users = wbLoadUsers();
+          const uIdx = users.findIndex(u => u.id === user.id);
+          if (uIdx !== -1) {
+            users[uIdx].progress = users[uIdx].progress || {};
+            users[uIdx].progress["w-math__set1"] = { score, total: 20, title: "WB ICDS Arithmetic — Set 1", date: new Date().toLocaleDateString() };
+            wbSaveUsers(users);
+            saveNote = '✓ Score saved to your profile & Weekly Champion leaderboard!';
+          }
+        }
+        res.innerHTML = `<div class="bg-white rounded-2xl border border-orange-100 p-6 space-y-1"><h3 class="text-2xl font-extrabold">Score: ${score} / 20</h3><p class="text-xs text-slate-600">${saveNote}</p></div>` +
           ARITHMETIC_SET_1.map((q, i) => `<div class="bg-white rounded-2xl border border-orange-100 p-4 space-y-1"><p class="font-bold">${i+1}. ${q.q}</p><p class="text-sm text-emerald-700 font-semibold">সঠিক উত্তর: ${q.opts[q.ans]}</p><p class="text-sm bg-orange-50 p-2.5 rounded-lg">${q.sol}</p></div>`).join("");
       }
       document.getElementById("mpPrev").addEventListener("click", () => { if (idx>0) { idx--; renderQ(); }});
@@ -149,7 +165,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       <div class="space-y-3">
         <a href="index.html" class="flex items-center gap-2.5">
-          <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
+          <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
           <span class="text-base font-extrabold text-white">WB Mock Test</span>
         </a>
         <p class="text-xs text-slate-400 leading-relaxed">

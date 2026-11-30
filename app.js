@@ -21,20 +21,43 @@ const ARITHMETIC_SET_1 = [
   { topic: "ট্রেন ও গতিবেগ", q: "50 মিটার ট্রেন 100 মিটার প্ল্যাটফর্ম 10 সেকেন্ডে অতিক্রম করলে গতিবেগ কত কিমি/ঘণ্টা?", opts: ["74 কিমি/ঘণ্টা", "54 কিমি/ঘণ্টা", "64 কিমি/ঘণ্টা", "34 কিমি/ঘণ্টা"], ans: 1, sol: "(150 ÷ 10) × (18/5) = 54 কিমি/ঘণ্টা।" }
 ];
 
+const BASE_CHAMPIONS = [
+  { name: "Moumita Chatterjee", completed: 10, score: 42, accuracy: 91 },
+  { name: "Subhajit Mondal", completed: 8, score: 35, accuracy: 86 },
+  { name: "Riya Ghosh", completed: 7, score: 29, accuracy: 84 },
+  { name: "Tanusree Roy", completed: 5, score: 21, accuracy: 80 },
+  { name: "Arindam Biswas", completed: 4, score: 16, accuracy: 76 }
+];
+
+function wbLoadUsers() {
+  try { return JSON.parse(localStorage.getItem("wb_mock_users_v1") || "[]"); } catch (e) { return []; }
+}
+function wbSaveUsers(u) {
+  try { localStorage.setItem("wb_mock_users_v1", JSON.stringify(u)); } catch (e) {}
+}
+function wbGetCurrentUser() {
+  try {
+    const uid = localStorage.getItem("wb_mock_current_user_v1");
+    return wbLoadUsers().find(u => u.id === uid) || null;
+  } catch (e) { return null; }
+}
+function wbSetCurrentUserId(id) {
+  try {
+    if (id) localStorage.setItem("wb_mock_current_user_v1", id);
+    else localStorage.removeItem("wb_mock_current_user_v1");
+  } catch (e) {}
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const mobileBtn = document.getElementById("mobileMenuBtn");
   const mobileMenu = document.getElementById("mobileMenu");
   if (mobileBtn && mobileMenu) {
     mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
   }
-  try {
-    const uid = localStorage.getItem("wb_mock_current_user_v1");
-    const users = JSON.parse(localStorage.getItem("wb_mock_users_v1") || "[]");
-    const user = users.find(u => u.id === uid);
-    const authLink = document.getElementById("headerAuthLink");
-    if (user && authLink) {
-      authLink.textContent = user.name.split(" ")[0] + " (Progress)";
-      authLink.className = "px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 hover:bg-orange-100 text-xs sm:text-sm font-bold transition";
-    }
-  } catch (e) {}
+  const user = wbGetCurrentUser();
+  const authLink = document.getElementById("headerAuthLink");
+  if (user && authLink) {
+    authLink.textContent = user.name.split(" ")[0] + " (Progress)";
+    authLink.className = "px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 hover:bg-orange-100 text-xs sm:text-sm font-bold transition";
+  }
 });

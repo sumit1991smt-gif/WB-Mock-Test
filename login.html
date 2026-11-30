@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Login & Sign Up — WB Mock Test</title>
-  <meta name="description" content="Login with Mobile Number or Email to save completed mock sets and view your rank." />
+  <meta name="description" content="Login or Sign Up with Mobile Number or Email on WB Mock Test to save completed sets and view your Weekly Champion ranking." />
   <meta name="keywords" content="WB ICDS Worker and Helper Mock Test in Bengali, Anganwadi Helper Practice Set in Bengali PDF, ICDS Nutrition and Public Health MCQ in Bengali, WB ICDS Supervisor Main Exam Question Paper PDF, WB ICDS Arithmetic and Reasoning Mock Test, ICDS Anganwadi Recruitment Mock Test 2026, North 24 Parganas ICDS Worker Mock Test, Murshidabad Anganwadi Helper Exam Practice Set, Hooghly ICDS Recruitment Mock Test in Bengali, South 24 Parganas ICDS Practice Set Free, WB Gram Panchayat Mock Test 2026" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <meta property="og:title" content="Login & Sign Up — WB Mock Test" />
-  <meta property="og:description" content="Login with Mobile Number or Email to save completed mock sets and view your rank." />
-  <meta property="og:image" content="assets/logo.jpg" />
+  <meta property="og:description" content="Login or Sign Up with Mobile Number or Email on WB Mock Test to save completed sets and view your Weekly Champion ranking." />
+  <meta property="og:image" content="assets/logo.png" />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
+    "@type": "Organization",
     "name": "WB Mock Test",
     "url": "https://wbmocktest.in/login.html",
-    "logo": "https://wbmocktest.in/assets/logo.jpg"
+    "logo": "assets/logo.png"
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -32,7 +35,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-orange-100 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
+        <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
         <div>
           <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition">WB Mock Test</span>
           <span class="block text-[11px] font-medium text-slate-500 -mt-0.5">ICDS &amp; Gram Panchayat Prep</span>
@@ -56,21 +59,152 @@
       <a href="negative-marking-calculator.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Negative Marking Calculator</a>
       <a href="weekly-champion.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Weekly Champion</a>
       <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">About Us</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-orange-700 hover:bg-orange-50">Login / Sign Up</a>
     </div>
   </header>
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
-    <div class="bg-white rounded-2xl border border-orange-100 p-6 sm:p-8 space-y-4">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Student Login & Sign Up</h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Register with your Name and Mobile Number or Email to track your progress and Weekly Champion rank.</p>
-      <a href="index.html" class="inline-block px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold">← Back to Home</a>
+    <!-- Auth Box -->
+    <div id="authBox" class="max-w-md mx-auto bg-white rounded-3xl border border-orange-100 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-1">
+        <h1 class="text-2xl font-extrabold text-slate-900">Student Login &amp; Sign Up</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Save completed sets, track pending sets, and appear on the Weekly Champion leaderboard.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-orange-50 border border-orange-100">
+        <button id="authTabLogin" type="button" class="py-2 rounded-lg text-sm font-bold bg-orange-600 text-white cursor-pointer">Login</button>
+        <button id="authTabSignup" type="button" class="py-2 rounded-lg text-sm font-bold text-slate-700 hover:text-orange-700 cursor-pointer">Sign Up</button>
+      </div>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginIdentifier" class="block text-xs font-bold text-slate-700 mb-1">Mobile Number or Email</label>
+          <input id="loginIdentifier" type="text" required placeholder="e.g. 9876543210 or name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div id="loginError" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition cursor-pointer">Login to Account →</button>
+      </form>
+      <form id="signupForm" class="hidden space-y-4">
+        <div>
+          <label for="signupName" class="block text-xs font-bold text-slate-700 mb-1">Full Name (Shown on Weekly Champion)</label>
+          <input id="signupName" type="text" required placeholder="e.g. Ananya Das" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="signupIdentifier" class="block text-xs font-bold text-slate-700 mb-1">Mobile Number or Email</label>
+          <input id="signupIdentifier" type="text" required placeholder="e.g. 9876543210 or name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label for="signupPassword" class="block text-xs font-bold text-slate-700 mb-1">Create Password</label>
+          <input id="signupPassword" type="password" required minlength="4" placeholder="Minimum 4 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div id="signupError" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition cursor-pointer">Create Free Account →</button>
+      </form>
+    </div>
+
+    <!-- Dashboard Box (shown when logged in) -->
+    <div id="dashBox" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-orange-100 p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold text-orange-600 uppercase">Candidate Dashboard</span>
+          <h2 id="dashName" class="text-2xl font-extrabold text-slate-900 mt-0.5">Welcome</h2>
+          <p id="dashContact" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="weekly-champion.html" class="px-4 py-2 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm hover:bg-amber-200">🏆 View Weekly Champion</a>
+          <button id="logoutBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50 cursor-pointer">Logout</button>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-orange-100 p-6 space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Your Attempted Exam Sets</h3>
+        <div id="dashList" class="space-y-2 text-sm"></div>
+      </div>
     </div>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const authBox = document.getElementById("authBox");
+      const dashBox = document.getElementById("dashBox");
+      const tabL = document.getElementById("authTabLogin");
+      const tabS = document.getElementById("authTabSignup");
+      const fL = document.getElementById("loginForm");
+      const fS = document.getElementById("signupForm");
+
+      function refreshView() {
+        const user = wbGetCurrentUser();
+        if (user) {
+          authBox.classList.add("hidden");
+          dashBox.classList.remove("hidden");
+          document.getElementById("dashName").textContent = user.name;
+          document.getElementById("dashContact").textContent = "Registered via: " + user.identifier;
+          const recs = Object.values(user.progress || {});
+          document.getElementById("dashList").innerHTML = recs.length
+            ? recs.map(r => `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between"><span class="font-bold">${r.title}</span><span class="font-extrabold text-emerald-800">${r.score}/${r.total}</span></div>`).join("")
+            : `<p class="text-xs text-slate-500">No sets completed yet. Try <a href="wb-icds-arithmetic-sets.html" class="text-orange-600 font-bold underline">WB ICDS Arithmetic Set 1</a>!</p>`;
+        } else {
+          authBox.classList.remove("hidden");
+          dashBox.classList.add("hidden");
+        }
+      }
+
+      tabL.addEventListener("click", () => {
+        tabL.className = "py-2 rounded-lg text-sm font-bold bg-orange-600 text-white cursor-pointer";
+        tabS.className = "py-2 rounded-lg text-sm font-bold text-slate-700 cursor-pointer";
+        fL.classList.remove("hidden"); fS.classList.add("hidden");
+      });
+      tabS.addEventListener("click", () => {
+        tabS.className = "py-2 rounded-lg text-sm font-bold bg-orange-600 text-white cursor-pointer";
+        tabL.className = "py-2 rounded-lg text-sm font-bold text-slate-700 cursor-pointer";
+        fS.classList.remove("hidden"); fL.classList.add("hidden");
+      });
+
+      fS.addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const idf = document.getElementById("signupIdentifier").value.trim().toLowerCase();
+        const pwd = document.getElementById("signupPassword").value;
+        const users = wbLoadUsers();
+        if (users.some(u => u.identifier === idf)) {
+          const el = document.getElementById("signupError");
+          el.textContent = "Account already exists. Please Login.";
+          el.classList.remove("hidden");
+          return;
+        }
+        const nu = { id: "u_" + Date.now(), name, identifier: idf, password: pwd, progress: {} };
+        users.push(nu); wbSaveUsers(users); wbSetCurrentUserId(nu.id);
+        location.reload();
+      });
+
+      fL.addEventListener("submit", e => {
+        e.preventDefault();
+        const idf = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const pwd = document.getElementById("loginPassword").value;
+        const u = wbLoadUsers().find(x => x.identifier === idf && x.password === pwd);
+        if (!u) {
+          const el = document.getElementById("loginError");
+          el.textContent = "Invalid Mobile Number/Email or Password.";
+          el.classList.remove("hidden");
+          return;
+        }
+        wbSetCurrentUserId(u.id);
+        location.reload();
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        wbSetCurrentUserId(null);
+        location.reload();
+      });
+
+      refreshView();
+    });
+  </script>
 
   <footer class="bg-slate-900 text-slate-300 mt-12 border-t-4 border-orange-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       <div class="space-y-3">
         <a href="index.html" class="flex items-center gap-2.5">
-          <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
+          <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
           <span class="text-base font-extrabold text-white">WB Mock Test</span>
         </a>
         <p class="text-xs text-slate-400 leading-relaxed">

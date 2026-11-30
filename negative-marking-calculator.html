@@ -6,18 +6,21 @@
   <title>Negative Marking Calculator — WB Mock Test</title>
   <meta name="description" content="Calculate net score with -0.25 negative marking for WB Gram Panchayat & ICDS." />
   <meta name="keywords" content="WB ICDS Worker and Helper Mock Test in Bengali, Anganwadi Helper Practice Set in Bengali PDF, ICDS Nutrition and Public Health MCQ in Bengali, WB ICDS Supervisor Main Exam Question Paper PDF, WB ICDS Arithmetic and Reasoning Mock Test, ICDS Anganwadi Recruitment Mock Test 2026, North 24 Parganas ICDS Worker Mock Test, Murshidabad Anganwadi Helper Exam Practice Set, Hooghly ICDS Recruitment Mock Test in Bengali, South 24 Parganas ICDS Practice Set Free, WB Gram Panchayat Mock Test 2026" />
-  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <meta property="og:title" content="Negative Marking Calculator — WB Mock Test" />
   <meta property="og:description" content="Calculate net score with -0.25 negative marking for WB Gram Panchayat & ICDS." />
-  <meta property="og:image" content="assets/logo.jpg" />
+  <meta property="og:image" content="assets/logo.png" />
   <meta property="og:type" content="website" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
+    "@type": "Organization",
     "name": "WB Mock Test",
     "url": "https://wbmocktest.in/negative-marking-calculator.html",
-    "logo": "https://wbmocktest.in/assets/logo.jpg"
+    "logo": "assets/logo.png"
   }
   </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -32,7 +35,7 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-orange-100 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
-        <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
+        <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-10 h-10 rounded-xl object-cover border border-orange-200 shrink-0" />
         <div>
           <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-orange-600 transition">WB Mock Test</span>
           <span class="block text-[11px] font-medium text-slate-500 -mt-0.5">ICDS &amp; Gram Panchayat Prep</span>
@@ -56,21 +59,57 @@
       <a href="negative-marking-calculator.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Negative Marking Calculator</a>
       <a href="weekly-champion.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">Weekly Champion</a>
       <a href="about.html" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-orange-50">About Us</a>
+      <a href="login.html" class="block px-3 py-2 rounded-lg text-sm font-bold text-orange-700 hover:bg-orange-50">Login / Sign Up</a>
     </div>
   </header>
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10">
-    <div class="bg-white rounded-2xl border border-orange-100 p-6 sm:p-8 space-y-4">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">West Bengal Exam Negative Marking Calculator</h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Enter Total Questions, Correct, Wrong, and Penalty (-0.25) to compute your exact net score.</p>
-      <a href="index.html" class="inline-block px-4 py-2 rounded-xl bg-orange-600 text-white text-sm font-bold">← Back to Home</a>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div class="bg-white rounded-2xl border border-orange-100 p-6 sm:p-8 space-y-6">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 text-xs font-bold mb-2">Free Exam Score Tool</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">West Bengal Exam Negative Marking Calculator</h1>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">Total Questions</label><input id="cT" type="number" value="85" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">Marks per Correct</label><input id="cM" type="number" step="0.5" value="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">Correct Answers</label><input id="cC" type="number" value="62" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" /></div>
+        <div><label class="block text-xs font-bold text-slate-700 mb-1">Wrong Answers</label><input id="cW" type="number" value="12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" /></div>
+        <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 mb-1">Negative Marking Rule</label>
+          <select id="cP" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="0.25" selected>0.25 deducted per wrong answer (WB Gram Panchayat / ICDS)</option>
+            <option value="0.3333">0.33 deducted per wrong answer</option>
+            <option value="0.5">0.50 deducted per wrong answer</option>
+            <option value="0">No Negative Marking (0)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+        <div class="p-4 rounded-xl bg-orange-50 border border-orange-200"><p class="text-xs font-semibold text-orange-700">Net Score</p><p id="oNet" class="text-2xl font-extrabold text-orange-950 mt-1">59.00</p></div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-xs font-semibold text-emerald-700">Positive</p><p id="oPos" class="text-2xl font-extrabold text-emerald-900 mt-1">62.00</p></div>
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200"><p class="text-xs font-semibold text-rose-700">Deducted</p><p id="oDed" class="text-2xl font-extrabold text-rose-900 mt-1">-3.00</p></div>
+        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200"><p class="text-xs font-semibold text-slate-600">Accuracy</p><p id="oAcc" class="text-2xl font-extrabold text-slate-900 mt-1">83.8%</p></div>
+      </div>
     </div>
   </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function upd() {
+        const m = parseFloat(document.getElementById("cM").value)||0, c = parseFloat(document.getElementById("cC").value)||0, w = parseFloat(document.getElementById("cW").value)||0, p = parseFloat(document.getElementById("cP").value)||0;
+        const pos = c*m, ded = w*p, net = pos-ded, acc = (c+w)>0 ? (c/(c+w))*100 : 0;
+        document.getElementById("oNet").textContent = net.toFixed(2);
+        document.getElementById("oPos").textContent = pos.toFixed(2);
+        document.getElementById("oDed").textContent = "-" + ded.toFixed(2);
+        document.getElementById("oAcc").textContent = acc.toFixed(1) + "%";
+      }
+      ["cT","cM","cC","cW","cP"].forEach(id => document.getElementById(id).addEventListener("input", upd));
+      upd();
+    });
+  </script>
 
   <footer class="bg-slate-900 text-slate-300 mt-12 border-t-4 border-orange-600">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       <div class="space-y-3">
         <a href="index.html" class="flex items-center gap-2.5">
-          <img src="assets/logo.jpg" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
+          <img src="assets/logo.png" alt="WB Mock Test Logo" class="w-9 h-9 rounded-xl object-cover border border-orange-500/40 shrink-0" />
           <span class="text-base font-extrabold text-white">WB Mock Test</span>
         </a>
         <p class="text-xs text-slate-400 leading-relaxed">
