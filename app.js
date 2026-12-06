@@ -7,6 +7,11 @@ const BASE_CHAMPIONS = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+  const etBtn = document.getElementById("examToolsBtn"), etMenu = document.getElementById("examToolsMenu");
+  if (etBtn && etMenu) {
+    etBtn.addEventListener("click", (e) => { e.stopPropagation(); etMenu.classList.toggle("hidden"); });
+    document.addEventListener("click", () => etMenu.classList.add("hidden"));
+  }
   const mobileBtn = document.getElementById("mobileMenuBtn");
   const mobileMenu = document.getElementById("mobileMenu");
   if (mobileBtn && mobileMenu) {
