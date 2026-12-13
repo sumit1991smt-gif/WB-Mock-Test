@@ -306,6 +306,24 @@
       © 2026 WB Mock Test. All Rights Reserved.
     </div>
   </footer>
+  <script>
+    (function() {
+      if (window.__wbMenuInit) return;
+      window.__wbMenuInit = true;
+      function initNav() {
+        var etBtn = document.getElementById("examToolsBtn"), etMenu = document.getElementById("examToolsMenu");
+        if (etBtn && etMenu) {
+          etBtn.addEventListener("click", function(e) { e.stopPropagation(); etMenu.classList.toggle("hidden"); });
+          document.addEventListener("click", function() { etMenu.classList.add("hidden"); });
+        }
+        var mobileBtn = document.getElementById("mobileMenuBtn"), mobileMenu = document.getElementById("mobileMenu");
+        if (mobileBtn && mobileMenu) {
+          mobileBtn.addEventListener("click", function(e) { e.stopPropagation(); mobileMenu.classList.toggle("hidden"); });
+        }
+      }
+      if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", initNav); } else { initNav(); }
+    })();
+  </script>
   <script src="/assets/app.js"></script>
 </body>
 </html>

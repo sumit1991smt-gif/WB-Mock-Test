@@ -7,6 +7,8 @@ const BASE_CHAMPIONS = [
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (window.__wbMenuInit) return;
+  window.__wbMenuInit = true;
   const etBtn = document.getElementById("examToolsBtn"), etMenu = document.getElementById("examToolsMenu");
   if (etBtn && etMenu) {
     etBtn.addEventListener("click", (e) => { e.stopPropagation(); etMenu.classList.toggle("hidden"); });
